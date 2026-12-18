@@ -1,0 +1,123 @@
+{
+  "source_image": "/tmp/tmph_od1lvo.jpg",
+  "mesh_file": "/content/outputs/b6c219e43d5c4992b71465c52125e48d.glb",
+  "image_size": {
+    "width": 1024,
+    "height": 576
+  },
+  "coordinate_system": "right_handed_y_up_meters",
+  "objects": [
+    {
+      "id": 0,
+      "label": "bed",
+      "confidence": 0.8911,
+      "num_points": 84453,
+      "bbox_3d": {
+        "center": [
+          -0.0269,
+          -0.4097,
+          -3.8301
+        ],
+        "min_bound": [
+          -1.2729,
+          -0.8897,
+          -5.2805
+        ],
+        "max_bound": [
+          1.2191,
+          0.0702,
+          -2.3797
+        ],
+        "dimensions_m": {
+          "width_m": 2.492,
+          "height_m": 0.9599,
+          "depth_m": 2.9008
+        }
+      }
+    },
+    {
+      "id": 1,
+      "label": "potted plant",
+      "confidence": 0.78,
+      "num_points": 5631,
+      "bbox_3d": {
+        "center": [
+          -1.4733,
+          -0.3572,
+          -5.0255
+        ],
+        "min_bound": [
+          -1.8455,
+          -0.8519,
+          -5.3743
+        ],
+        "max_bound": [
+          -1.1011,
+          0.1376,
+          -4.6768
+        ],
+        "dimensions_m": {
+          "width_m": 0.7444,
+          "height_m": 0.9895,
+          "depth_m": 0.6975
+        }
+      }
+    },
+    {
+      "id": 2,
+      "label": "chair",
+      "confidence": 0.6406,
+      "num_points": 22710,
+      "bbox_3d": {
+        "center": [
+          -1.4805,
+          -0.6451,
+          -3.6231
+        ],
+        "min_bound": [
+          -1.8151,
+          -0.8603,
+          -4.5394
+        ],
+        "max_bound": [
+          -1.1459,
+          -0.4299,
+          -2.7068
+        ],
+        "dimensions_m": {
+          "width_m": 0.6692,
+          "height_m": 0.4305,
+          "depth_m": 1.8326
+        }
+      }
+    },
+    {
+      "id": 3,
+      "label": "couch",
+      "confidence": 0.2535,
+      "num_points": 22752,
+      "bbox_3d": {
+        "center": [
+          -1.4805,
+          -0.6451,
+          -3.6225
+        ],
+        "min_bound": [
+          -1.8151,
+          -0.8603,
+          -4.5382
+        ],
+        "max_bound": [
+          -1.1459,
+          -0.4299,
+          -2.7068
+        ],
+        "dimensions_m": {
+          "width_m": 0.6692,
+          "height_m": 0.4305,
+          "depth_m": 1.8314
+        }
+      }
+    }
+  ]
+}
