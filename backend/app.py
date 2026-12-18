@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from contextlib import asynccontextmanager
 import json
+import os
 from pathlib import Path
 import shutil
 import tempfile
@@ -44,9 +45,13 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+raw_origins = os.environ.get("ALLOWED_ORIGINS", "*").strip()
+allowed_origins = [origin.strip() for origin in raw_origins.split(",") if origin.strip()] or ["*"]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=allowed_origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],

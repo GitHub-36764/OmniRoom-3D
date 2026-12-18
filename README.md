@@ -2,6 +2,11 @@
 
 An end-to-end 3D indoor room reconstruction application that converts 2D indoor images into interactive 3D scenes with segmented objects and spatial geometry.
 
+## Live Deployment
+
+- **Frontend (Vercel):** https://omniroom-3d-usman-zaheer.vercel.app
+- **Backend API (Hugging Face Spaces - Docker):** https://usr-36764-omniroom-3d-api.hf.space *(requires HF PRO to host Docker Spaces)*
+
 ## Tech Stack
 
 - **Depth Estimation:** [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2) — Generates dense depth maps from RGB input images.
