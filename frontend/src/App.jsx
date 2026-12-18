@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import {
   Box,
   Database,
@@ -12,7 +12,7 @@ import {
 } from 'lucide-react'
 import RoomScene from './components/RoomScene'
 
-const DEFAULT_API_URL = 'https://sought-differences-prime-floors.trycloudflare.com'
+const DEFAULT_API_URL = (import.meta.env.VITE_API_URL || '').trim()
 
 function formatVec3(arr) {
   if (!Array.isArray(arr) || arr.length < 3) return '—'
@@ -119,7 +119,7 @@ export default function App() {
     }
   }
 
-  const handleLoadOfflineDemo = async () => {
+  const handleLoadOfflineDemo = useCallback(async () => {
     setError('')
     setIsLoading(true)
     setSelectedObjectId(null)
@@ -141,7 +141,13 @@ export default function App() {
     } finally {
       setIsLoading(false)
     }
-  }
+  }, [])
+
+  useEffect(() => {
+    if (!DEFAULT_API_URL) {
+      handleLoadOfflineDemo()
+    }
+  }, [handleLoadOfflineDemo])
 
   const handleDrop = (event) => {
     event.preventDefault()
@@ -187,14 +193,14 @@ export default function App() {
               className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-slate-300"
             >
               <Globe className="h-3.5 w-3.5 text-sky-400" />
-              Backend API URL
+              Backend API URL (Colab / Tunnel)
             </label>
             <input
               id="api-url"
               type="url"
               value={apiUrl}
               onChange={(e) => setApiUrl(e.target.value)}
-              placeholder="https://..."
+              placeholder="https://your-colab-tunnel.trycloudflare.com"
               className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 outline-none transition focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
             />
           </div>
